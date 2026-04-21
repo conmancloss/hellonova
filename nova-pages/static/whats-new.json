@@ -1,0 +1,26 @@
+{
+  "version": "2.4.0",
+  "title": "NOVA 2.4 \u2014 THE LAG UPDATE",
+  "items": [
+    {
+      "icon": "\u26a1",
+      "text": "Removed GPU-heavy effects from all game and app cards"
+    },
+    {
+      "icon": "\ud83c\udfae",
+      "text": "Scroll on Games and Apps is now smooth"
+    },
+    {
+      "icon": "\ud83d\udd27",
+      "text": "Disabled tilt animation loop on game grids (was calling getBoundingClientRect 200+ times per frame)"
+    },
+    {
+      "icon": "\ud83d\udc41",
+      "text": "Offscreen cards no longer rendered \u2014 content-visibility: auto"
+    },
+    {
+      "icon": "\ud83d\udd04",
+      "text": "Auto-update: no hard refresh ever needed again"
+    }
+  ]
+}

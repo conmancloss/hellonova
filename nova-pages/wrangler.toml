@@ -1,0 +1,7 @@
+name       = "nova-pages"
+pages_build_output_dir = "static"
+compatibility_date  = "2024-09-23"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+NOVA_WISP_URL = "ws://85.215.229.230:10970"

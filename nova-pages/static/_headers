@@ -1,0 +1,88 @@
+# Nova – Cloudflare Pages _headers
+# ─────────────────────────────────────────────────────────────────────────────
+# Rules are applied top-to-bottom; more-specific paths override earlier rules.
+
+# ── Global security headers ────────────────────────────────────────────────────
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: interest-cohort=()
+
+# COOP/COEP are required for SharedArrayBuffer (used by the Scramjet WASM
+# rewriter for sync XHR intercept). Without these, scramjet.wasm will silently
+# fall back to the slower JS rewriter.
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+
+# ── WASM files ─────────────────────────────────────────────────────────────────
+# Cloudflare Pages does NOT auto-detect .wasm MIME type – explicit override
+# is required or the browser will refuse to instantiate the module.
+/scram/*.wasm
+  Content-Type: application/wasm
+  Cross-Origin-Resource-Policy: same-origin
+
+# ── Service Worker ─────────────────────────────────────────────────────────────
+/sw.js
+  Content-Type: application/javascript; charset=utf-8
+  Service-Worker-Allowed: /
+  Cache-Control: no-cache, no-store, must-revalidate
+
+# ── BareMux worker ─────────────────────────────────────────────────────────────
+/baremux/worker.js
+  Content-Type: application/javascript; charset=utf-8
+  Cache-Control: no-cache, no-store, must-revalidate
+
+# ── Scramjet engine files ──────────────────────────────────────────────────────
+/scram/scramjet.all.js
+  Content-Type: application/javascript; charset=utf-8
+  Cache-Control: public, max-age=31536000, immutable
+
+/scram/scramjet.sync.js
+  Content-Type: application/javascript; charset=utf-8
+  Cache-Control: public, max-age=31536000, immutable
+
+# ── Config (never cache – dynamic URL injection) ───────────────────────────────
+/config.js
+  Cache-Control: no-store
+
+/nova-config.js
+  Cache-Control: no-store
+
+# ── Epoxy transport ────────────────────────────────────────────────────────────
+/epoxy/*.mjs
+  Content-Type: application/javascript; charset=utf-8
+  Cross-Origin-Resource-Policy: same-origin
+
+/epoxy/*.wasm
+  Content-Type: application/wasm
+  Cross-Origin-Resource-Policy: same-origin
+
+# ── Static assets (long-lived) ─────────────────────────────────────────────────
+/assets/*
+  Cache-Control: public, max-age=86400
+
+# Nova UI files — must always be fresh so updates are instant without hard refresh
+/css/nova.css
+  Cache-Control: no-cache, no-store, must-revalidate
+
+/js/nova.js
+  Cache-Control: no-cache, no-store, must-revalidate
+
+# Other css/js can be cached normally
+/css/*
+  Cache-Control: public, max-age=86400
+
+/js/*
+  Cache-Control: public, max-age=86400
+
+# JSON config files — always fresh
+/info.json
+  Cache-Control: no-cache, no-store, must-revalidate
+
+/whats-new.json
+  Cache-Control: no-cache, no-store, must-revalidate
+
+# index.html — never cache, so the version script always runs fresh
+/index.html
+  Cache-Control: no-cache, no-store, must-revalidate

@@ -1,0 +1,20 @@
+{
+  "name": "Nova",
+  "version": "2.4.0",
+  "tagline": "The Lag Update",
+  "description": "Nova is a private, semi-unrestricted web browser powered by Scramjet.",
+  "meta": [
+    {
+      "label": "Engine",
+      "value": "Scramjet"
+    },
+    {
+      "label": "Transport",
+      "value": "Wisp Server"
+    },
+    {
+      "label": "Built",
+      "value": "2026"
+    }
+  ]
+}
